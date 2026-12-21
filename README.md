@@ -169,6 +169,8 @@ Last tested with Claude Code 2.1.353. If baton stopped working after an update, 
 - **A `SessionStart` hook** (`scripts/resume.py`) hands the marked handover to the new chat after `/clear`, drops the window's mark on a restart or `/resume` and removes marks of other windows after 7 days. After an automatic compaction it notes the transcript's size, so `reminder.py` reads only the compaction mark that follows.
 - **The commands the skill calls** are in `scripts/baton.py`: `new`, `check`, `mark`, `unmark`, `take`, `close`, `list`, `session`, `search`, `tidy`, `context` and `doctor`. `scripts/health.py` holds the self-check, `scripts/common.py` what the scripts share and `scripts/messages.py` baton's messages in all 17 languages.
 
+Measured on a Mac (December 2026): each hook run takes 20 to 40 ms, Python start included, also with a made-up 320 MB transcript. A normal message adds nothing to the context. The skill's description in the skill list is 490 characters, about 150 tokens. Until there is a handover, reminders come only at 82% and 93% of the compaction point; after a handover, at most two notes that it is outdated. Each note has 280 to 500 characters (about 90 to 165 tokens). After `/clear` the new chat gets one sentence of about 230 characters (about 80 tokens).
+
 ## Tests
 
 ```
