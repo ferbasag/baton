@@ -169,7 +169,7 @@ Last tested with Claude Code 2.1.353. If baton stopped working after an update, 
 - **A `SessionStart` hook** (`scripts/resume.py`) hands the marked handover to the new chat after `/clear`, drops the window's mark on a restart or `/resume` and removes marks of other windows after 7 days. After an automatic compaction it notes the transcript's size, so `reminder.py` reads only the compaction mark that follows.
 - **The commands the skill calls** are in `scripts/baton.py`: `new`, `check`, `mark`, `unmark`, `take`, `close`, `list`, `session`, `search`, `tidy`, `context` and `doctor`. `scripts/health.py` holds the self-check, `scripts/common.py` what the scripts share and `scripts/messages.py` baton's messages in all 17 languages.
 
-Measured on a Mac (December 2026): each hook run takes 20 to 40 ms, Python start included, also with a made-up 320 MB transcript. A normal message adds nothing to the context. The skill's description in the skill list is 490 characters, about 150 tokens. Until there is a handover, reminders come only at 82% and 93% of the compaction point; after a handover, at most two notes that it is outdated. Each note has 280 to 500 characters (about 90 to 165 tokens). After `/clear` the new chat gets one sentence of about 230 characters (about 80 tokens).
+**Speed and context cost.** Measured in December 2026 on a Mac with an Apple M3 Max and Python 3.14, with `tests/timing.py`: each hook started as its own process the way Claude Code starts it, so Python's start counts (alone about 15 ms), median of 50 runs, on made-up transcripts of 6 MB and 324 MB (the last line 24 MB, the longest seen in real use). A hook run takes 20 to 40 ms in both. In Claude's context, a normal message and a chat start add nothing. The skill's description in the skill list is 490 characters, about 150 tokens. Until there is a handover, a reminder comes only at 82% and at 93% of the compaction point, 305 to 505 characters (about 100 to 165 tokens); after a handover, at most two notes that it is outdated, 282 characters (about 95 tokens) each. After `/clear` the new chat gets one sentence of about 230 characters (about 85 tokens). Tokens were counted with Anthropic's token counting API for Claude Opus 5.5.
 
 ## Tests
 
@@ -178,6 +178,14 @@ python3 -m pytest tests
 ```
 
 The tests need pytest (`python3 -m pip install pytest`; on Windows `python` instead of `python3`), or run them without installing anything with `uv run --with pytest python -m pytest tests`. They start the hooks and scripts as Claude Code would, with made-up transcripts in a temporary folder.
+
+To measure the hooks' speed and context cost on your own machine (about a minute, needs about 350 MB of free disk space for a while):
+
+```
+python3 tests/timing.py
+```
+
+`--show` also prints every text baton adds to the context, `--runs 20` is faster.
 
 ## Uninstall
 
