@@ -1,0 +1,14 @@
+{
+  "name": "baton",
+  "owner": {
+    "name": "ferbasag"
+  },
+  "description": "baton: hand a long chat over to a fresh one and keep what matters.",
+  "plugins": [
+    {
+      "name": "baton",
+      "source": "./",
+      "description": "Short handovers with a start sentence, a reminder before compaction, pick-up after /clear."
+    }
+  ]
+}
