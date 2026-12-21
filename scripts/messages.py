@@ -1,7 +1,7 @@
 """The messages the user sees from baton's hooks, in every language baton speaks.
 
-Only text that reaches the user without Claude in between lives here: the note after /clear,
-the note on an expired mark and the start sentence the user may paste into another window.
+Only text that reaches the user without Claude in between lives here: the notes from the hooks
+(listed under Keys below) and the start sentence the user may paste into another window.
 Everything Claude writes (handovers, replies, questions) comes in the user's language anyway,
 so the skill and the reminders for Claude stay in English (German too, for historical reasons).
 
@@ -10,7 +10,8 @@ correction from a native speaker is welcome. Every language must have the same k
 same {placeholders} as English (tests/test_messages.py checks it).
 
 Keys: sentence (the start sentence, {path}), taking (after /clear, {path}), expired (mark too
-old, {hours} and {sentence}), broken (a Claude Code update broke a self-check, {version} and {checks}).
+old, {hours} and {sentence}), unavailable (marked handover gone or no longer open, {path}), guess (context
+window size not known yet), broken (a Claude Code update broke a self-check, {version} and {checks}).
 """
 
 # Language codes as baton accepts them in ~/.baton/config.json, with their own names.
@@ -37,7 +38,7 @@ NAMES = {
 MESSAGES = {
     "en": {
         "sentence": "Read {path} and continue there.",
-        "taking": "🤝 baton: handover ready. Send any message, a dot is enough, and this chat picks it up. ({path})",
+        "taking": "🤝 baton: handover ready. To pick it up here, send any message, even just a dot. ({path})",
         "expired": "🤝 baton: the handover mark of this window was older than {hours} hours and was dropped. "
                    "To continue anyway, send: {sentence}",
         "unavailable": "🤝 baton: the handover marked in this window is gone or no longer open, perhaps another chat took it. This chat starts empty. ({path})",
