@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 (2026-12-21)
+
+- The note after `/clear` reads "To pick it up here, send any message, even just a dot." It used to read "Send any message, a dot is enough, and this chat picks it up", where "it" could refer to the message instead of the handover.
+
 ## 0.2.4 (2026-12-21)
 
 - Learning the compaction point works in real use. Claude Code writes the compaction mark only after the SessionStart hook, so baton now notes the transcript's size there and learns from what follows at the next prompt or tool call; a mark of an earlier compaction in the same chat no longer counts. Before, it never learned and `/baton doctor` could report `transcript.compact` as broken.

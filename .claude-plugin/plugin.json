@@ -1,6 +1,6 @@
 {
   "name": "baton",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Hand a long chat over to a fresh one and keep what matters: a short handover with a start sentence, a reminder before automatic compaction and pick-up after /clear.",
   "author": {
     "name": "ferbasag"
