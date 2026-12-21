@@ -7,7 +7,7 @@
 
 <p align="center">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-8a3006?style=for-the-badge">
-  <img alt="Version 0.2.4" src="https://img.shields.io/badge/version-0.2.4-e2520c?style=for-the-badge">
+  <img alt="Version 0.2.5" src="https://img.shields.io/badge/version-0.2.5-e2520c?style=for-the-badge">
   <img alt="Built for Claude Code" src="https://img.shields.io/badge/built_for-Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white">
   <img alt="Runs on macOS, Linux and Windows" src="https://img.shields.io/badge/runs_on-macOS_%7C_Linux_%7C_Windows-8a3006?style=for-the-badge">
   <img alt="Dependencies: none" src="https://img.shields.io/badge/dependencies-none-e2520c?style=for-the-badge">
