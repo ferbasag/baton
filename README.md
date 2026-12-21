@@ -37,7 +37,7 @@ When a Claude Code chat fills up, Claude Code compacts it on its own: it replace
    ```
 3. **You say yes and type `/clear`.** baton greets the fresh chat:
    ```
-   🤝 baton: handover ready. Send any message, a dot is enough, and this chat picks it up. (~/.baton/handovers/2026-12-21-1430-coupon-checkout.md)
+   🤝 baton: handover ready. To pick it up here, send any message, even just a dot. (~/.baton/handovers/2026-12-21-1430-coupon-checkout.md)
    ```
 4. **You send any message.** The new chat takes the handover, checks what is still true and goes on with the next step.
 

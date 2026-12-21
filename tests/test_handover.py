@@ -77,7 +77,7 @@ def test_mark_then_clear_resumes_once(w):
     hook = out["hookSpecificOutput"]
     assert "initialUserMessage" not in hook   # Claude Code waits after /clear: the user's message starts it
     assert "Read ~/baton/handovers/2026-12-20-2315-topic.md and continue there." in hook["additionalContext"]
-    assert out["systemMessage"].startswith('🤝 baton: handover ready. Send any message, a dot is enough, and this chat picks it up.')
+    assert out["systemMessage"].startswith('🤝 baton: handover ready. To pick it up here, send any message, even just a dot.')
     assert out["systemMessage"].endswith("(~/baton/handovers/2026-12-20-2315-topic.md)")
     assert w.resume() is None   # used once
 
